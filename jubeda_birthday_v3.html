@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Jubeda</title>
+    <!-- We use standard elegant fonts with fallbacks for offline reliability -->
+    <style>
+        :root {
+            --bg-color: #03050c; /* Deeper navy for luxury */
+            --gold: #d4af37;     /* Classic Gold */
+            --gold-light: #f9e29b;
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+            --accent: #e8c87a;
+        }
+
+        /* Intro Sequence */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #0a0d1f 0%, #03050c 100%);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 40px;
+            border-radius: 4px;
+            text-align: center;
+            max-width: 90%;
+            width: 420px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .intro-card.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .intro-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+            margin-bottom: 30px;
+            color: #fff;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        .intro-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .intro-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 28px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+        }
+
+        .intro-btn:hover {
+            background: var(--gold);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .intro-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+        }
+
+        .main-container {
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .reveal .main-container {
+            opacity: 1;
+        }
+
+        @font-face {
+            font-family: 'Playfair Display';
+            font-style: normal;
+            font-weight: 400;
+            src: local('Playfair Display'), local('PlayfairDisplay-Regular'), serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a0d1f 0%, #03050c 100%);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: 10px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+
+        .reveal .hero-label {
+            animation: fadeInDown 1s ease forwards 0.5s;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 15vw, 6rem);
+            font-weight: 300;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 30%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            opacity: 0;
+        }
+
+        .reveal .hero-name {
+            animation: scaleUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s;
+        }
+
+        .hero-tag {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            color: var(--accent);
+            opacity: 0;
+        }
+
+        .reveal .hero-tag {
+            animation: fadeInUp 1s ease forwards 1.2s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 2s;
+            cursor: pointer;
+        }
+
+        .reveal .scroll-indicator {
+            animation: fadeIn 1s ease forwards 2s;
+        }
+
+        .scroll-indicator span {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: #fff;
+            animation: scrollLineMove 2s infinite ease-in-out;
+        }
+
+        @keyframes scrollLineMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(350%); }
+        }
+
+        /* Message Content */
+        .message-content {
+            padding: 100px 0 150px;
+        }
+
+        .msg-block {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .msg-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .msg-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 5vw, 1.6rem);
+            color: var(--text-main);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .msg-text em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .highlight {
+            color: var(--gold-light);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .ornament {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 40px 0;
+        }
+
+        .diamond {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        .diamond.large {
+            width: 8px;
+            height: 8px;
+            opacity: 0.9;
+        }
+
+        .special-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 30px;
+            border-radius: 4px;
+            position: relative;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .center-msg {
+            text-align: center;
+            font-size: clamp(1.4rem, 6vw, 2rem);
+            color: #fff;
+            padding: 40px 0;
+        }
+
+        /* Final Section */
+        .footer {
+            text-align: center;
+            padding-bottom: 100px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .footer.visible {
+            opacity: 1;
+        }
+
+        .footer-line {
+            height: 1px;
+            width: 60px;
+            background: var(--gold);
+            margin: 0 auto 30px;
+            opacity: 0.3;
+        }
+
+        .footer-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 0.7; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 0.85; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 480px) {
+            .container { padding: 0 20px; }
+            .msg-text { line-height: 1.7; }
+            .hero-name { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="intro-overlay">
+        <!-- Step 1: Identity -->
+        <div id="step-1" class="intro-card active">
+            <span class="intro-emoji">✨</span>
+            <h2 class="intro-title">Are you Jubeda?</h2>
+            <div class="intro-btns">
+                <button class="intro-btn" onclick="nextStep(1, 2)">Yes, I am</button>
+                <button class="intro-btn" onclick="nextStep(1, 'wrong')">No, I'm not</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Smile -->
+        <div id="step-2" class="intro-card">
+            <span class="intro-emoji">😊</span>
+            <h2 class="intro-title">Do you have a small smile on your face?</h2>
+            <div class="intro-btns">
+                <button class="intro-btn" onclick="finishIntro()">Yes!</button>
+                <button class="intro-btn" onclick="nextStep(2, 3)">Not yet...</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Please smile -->
+        <div id="step-3" class="intro-card">
+            <span class="intro-emoji">💝</span>
+            <h2 class="intro-title">Please smile...<br>If you smile, I smile.</h2>
+            <div class="intro-btns">
+                <button class="intro-btn" onclick="finishIntro()">Okay, I'm smiling!</button>
+            </div>
+        </div>
+
+        <!-- Wrong Person -->
+        <div id="wrong" class="intro-card">
+            <span class="intro-emoji">🔒</span>
+            <h2 class="intro-title">Oops!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px; font-family: 'DM Sans', sans-serif; font-size: 14px;">This special surprise is reserved for Jubeda. 😊</p>
+            <div class="intro-btns">
+                <button class="intro-btn" onclick="location.reload()">Back to Start</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container main-container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-label">A Birthday Tribute</div>
+            <h1 class="hero-name">Jubeda</h1>
+            <p class="hero-tag">Happiest Birthday, Ma</p>
+            <div class="scroll-indicator" onclick="document.getElementById('start-msg').scrollIntoView({behavior:'smooth'})">
+                <span>Read on</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Message Body -->
+        <main class="message-content" id="start-msg">
+            
+            <div class="msg-block">
+                <p class="msg-text">
+                    Hey Jubeda — <span class="highlight">Happiest Birthday!</span>
+                </p>
+                <p class="msg-text">
+                    Mujhe asal wish karne ka chance ich miltha nahi samjum. Gods grace se mila.
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    Kabbi <em>strong hone hana</em>, kabbi <em>happy hone hona</em> — mere khayal mein, dua mein kabbi hate tume.
+                </p>
+            </div>
+
+            <div class="ornament">
+                <div class="diamond"></div>
+                <div class="diamond large"></div>
+                <div class="diamond"></div>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    No matter kitte door ho — tumara birthday aaya toh yaad rakthum mai, <span class="highlight">mera dil se birthday wishes aate hate.</span>
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    Achha pallena. Career bhi build karlena.
+                </p>
+            </div>
+
+            <div class="msg-block special-box">
+                <p class="msg-text">
+                    Gift dena kake hata mujhe — but dene se kyatho ladi hota kake darr mujhe.
+                </p>
+                <p class="msg-text">
+                    <em>If a day comes that allows me to give — I will give the best of the best.</em>
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    Tum mere mind mein kabbi hate. Just remember — <strong>this day is just as special for me as it is for you.</strong>
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text center-msg">
+                    It's your day, Jubeda.<br>Have the best positive vibes today.
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    I really thank god that we have a space where at least able to talk with each other.
+                </p>
+                <p class="msg-text">
+                    Remember each year on your birthday, as long as I am there somehow <em>my wishes should reach you</em>, might be in any form.
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <div class="special-box">
+                    <p class="msg-text">
+                        The day that we met in Ramzaan is a <span class="highlight">memorable day</span>. No one is like you, that meet made my day.
+                    </p>
+                </div>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    May God give you hundreds of more birthdays — <em>health, wealth, and mostly, happiness.</em>
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text center-msg">
+                    Once again — <br><span class="highlight" style="font-weight: 400;">A very very Happiest Birthday.</span>
+                </p>
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            <div class="footer-line"></div>
+            <p class="footer-text">Always written from the heart.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Canvas Background Animation ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles;
+
+        const particleCount = 120;
+        const colors = ['#d4af37', '#e8c87a', '#ffffff', '#f9e29b'];
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.shimmer = Math.random() * 0.02;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Drift effect
+                this.opacity += Math.sin(Date.now() * this.shimmer) * 0.01;
+                if (this.opacity < 0.1) this.opacity = 0.1;
+                if (this.opacity > 0.8) this.opacity = 0.8;
+
+                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = this.size * 2;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            // Subtle gradient overlay
+            ctx.globalAlpha = 1;
+            const grad = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width);
+            grad.addColorStop(0, '#0a0d1f');
+            grad.addColorStop(1, '#03050c');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0,0, width, height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+
+        // --- Intersection Observer for Reveal-on-Scroll ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.msg-block, .footer').forEach(block => {
+            observer.observe(block);
+        });
+
+        // --- Interaction ---
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / width;
+            const mouseY = e.clientY / height;
+            // Slightly push particles away or change drift based on mouse
+            // Keeping it subtle for "luxury" feel
+        });
+
+        // --- Intro Sequence Logic ---
+        function nextStep(current, next) {
+            const currentEl = document.getElementById(`step-${current}`);
+            const nextEl = typeof next === 'string' ? document.getElementById(next) : document.getElementById(`step-${next}`);
+            
+            if (currentEl) {
+                currentEl.classList.remove('active');
+                setTimeout(() => {
+                    if (nextEl) nextEl.classList.add('active');
+                }, 400);
+            }
+        }
+
+        function finishIntro() {
+            const overlay = document.getElementById('intro-overlay');
+            const activeCard = document.querySelector('.intro-card.active');
+            
+            if (activeCard) activeCard.classList.remove('active');
+            
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                overlay.style.pointerEvents = 'none';
+                document.body.classList.add('reveal');
+                
+                // Remove overlay from DOM after transition
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 1200);
+            }, 400);
+        }
+
+    </script>
+</body>
+</html>
