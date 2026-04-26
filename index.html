@@ -1,18 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Happy Birthday Jubeda</title>
+    <title>A special message for you...</title>
+    <meta property="og:title" content="A special message for you...">
+    <meta property="og:description" content="Open to see what's inside ✨">
     <!-- We use standard elegant fonts with fallbacks for offline reliability -->
     <style>
         :root {
-            --bg-color: #03050c; /* Deeper navy for luxury */
-            --gold: #d4af37;     /* Classic Gold */
-            --gold-light: #f9e29b;
+            --bg-color: #000000;
+            /* Absolute infinite black */
+            --nebula-purple: #020617;
+            /* Deepest midnight blue */
+            --nebula-pink: #01040a;
+            /* Deep space black-blue */
+            --gold: #f9e29c;
+            /* Premium champagne gold */
+            --gold-light: #ffffff;
+            /* Diamond white */
             --text-main: #ffffff;
-            --text-muted: rgba(255, 255, 255, 0.7);
-            --accent: #e8c87a;
+            --text-muted: rgba(255, 255, 255, 0.65);
+            --accent: #90e0ef;
+            /* Ethereal sapphire blue */
+            --glass: rgba(15, 20, 30, 0.45);
+            /* Dark luxury frosted glass */
+            --glass-border: rgba(255, 255, 255, 0.1);
+            /* Ultra-thin crisp border */
         }
 
         /* Intro Sequence */
@@ -22,29 +37,31 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at center, #0a0d1f 0%, #03050c 100%);
+            background: radial-gradient(circle at center, var(--nebula-purple) 0%, var(--bg-color) 100%);
             z-index: 1000;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .intro-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            padding: 40px;
-            border-radius: 4px;
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 45px 40px;
+            border-radius: 20px;
             text-align: center;
             max-width: 90%;
             width: 420px;
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(20px) scale(0.95);
             transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
             position: absolute;
             pointer-events: none;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
         .intro-card.active {
@@ -70,23 +87,29 @@
         }
 
         .intro-btn {
-            background: transparent;
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            padding: 12px 28px;
-            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 30px;
             cursor: pointer;
             font-family: 'DM Sans', sans-serif;
-            font-size: 11px;
+            font-size: 12px;
+            font-weight: 500;
             letter-spacing: 2px;
             text-transform: uppercase;
-            transition: all 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
         }
 
         .intro-btn:hover {
-            background: var(--gold);
-            color: var(--bg-color);
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
         }
 
         .intro-emoji {
@@ -134,7 +157,7 @@
             width: 100vw;
             height: 100vh;
             z-index: -1;
-            background: radial-gradient(circle at center, #0a0d1f 0%, #03050c 100%);
+            background: radial-gradient(circle at 50% 0%, #060914 0%, #000000 100%);
         }
 
         .container {
@@ -169,18 +192,30 @@
 
         .hero-name {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(3.5rem, 15vw, 6rem);
+            font-size: clamp(3.8rem, 16vw, 7.5rem);
             font-weight: 300;
             letter-spacing: -2px;
-            background: linear-gradient(135deg, #fff 30%, var(--gold-light) 100%);
+            background: linear-gradient(to right,
+                    #ffffff 20%,
+                    var(--gold) 40%,
+                    #ffffff 60%,
+                    #a0a5b5 80%);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             opacity: 0;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
         }
 
         .reveal .hero-name {
-            animation: scaleUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s;
+            animation: scaleUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.8s, shine 5s linear infinite 2s;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
         }
 
         .hero-tag {
@@ -204,24 +239,42 @@
             opacity: 0;
             animation: fadeIn 1s ease forwards 2s;
             cursor: pointer;
+            z-index: 10;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
         }
 
         .reveal .scroll-indicator {
-            animation: fadeIn 1s ease forwards 2s;
+            animation: fadeIn 1s ease forwards 2s, gentleBounce 2s infinite ease-in-out 3s;
         }
 
         .scroll-indicator span {
-            font-size: 9px;
+            font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            padding: 10px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .scroll-indicator:hover span {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
         }
 
         .scroll-line {
             width: 1px;
-            height: 50px;
-            background: linear-gradient(to bottom, var(--gold), transparent);
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
             position: relative;
             overflow: hidden;
         }
@@ -238,8 +291,13 @@
         }
 
         @keyframes scrollLineMove {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(350%); }
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(350%);
+            }
         }
 
         /* Message Content */
@@ -274,8 +332,9 @@
         }
 
         .highlight {
-            color: var(--gold-light);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold);
+            border-bottom: 1px solid rgba(249, 226, 156, 0.4);
+            font-weight: 400;
         }
 
         .ornament {
@@ -291,22 +350,27 @@
             background: var(--gold);
             transform: rotate(45deg);
             opacity: 0.6;
+            box-shadow: 0 0 10px var(--gold);
         }
 
         .diamond.large {
             width: 8px;
             height: 8px;
             opacity: 0.9;
+            box-shadow: 0 0 15px var(--gold);
         }
 
         .special-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            padding: 30px;
-            border-radius: 4px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 35px 30px;
+            border-radius: 16px;
             position: relative;
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            animation: float 6s ease-in-out infinite;
         }
 
         .center-msg {
@@ -314,6 +378,33 @@
             font-size: clamp(1.4rem, 6vw, 2rem);
             color: #fff;
             padding: 40px 0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Magical Reveal */
+        .msg-block {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .msg-block.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         /* Final Section */
@@ -345,33 +436,80 @@
 
         /* Animations */
         @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 0.7; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 0.7;
+                transform: translateY(0);
+            }
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 0.85; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 0.85;
+                transform: translateY(0);
+            }
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         @keyframes scaleUp {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes gentleBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
         }
 
         /* Responsive Tweaks */
         @media (max-width: 480px) {
-            .container { padding: 0 20px; }
-            .msg-text { line-height: 1.7; }
-            .hero-name { margin-bottom: 10px; }
+            .container {
+                padding: 0 20px;
+            }
+
+            .msg-text {
+                line-height: 1.7;
+            }
+
+            .hero-name {
+                margin-bottom: 10px;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <canvas id="bg-canvas"></canvas>
@@ -410,7 +548,9 @@
         <div id="wrong" class="intro-card">
             <span class="intro-emoji">🔒</span>
             <h2 class="intro-title">Oops!</h2>
-            <p style="color: var(--text-muted); margin-bottom: 30px; font-family: 'DM Sans', sans-serif; font-size: 14px;">This special surprise is reserved for Jubeda. 😊</p>
+            <p
+                style="color: var(--text-muted); margin-bottom: 30px; font-family: 'DM Sans', sans-serif; font-size: 14px;">
+                This special surprise is reserved for Jubeda. 😊</p>
             <div class="intro-btns">
                 <button class="intro-btn" onclick="location.reload()">Back to Start</button>
             </div>
@@ -423,27 +563,32 @@
             <div class="hero-label">A Birthday Tribute</div>
             <h1 class="hero-name">Jubeda</h1>
             <p class="hero-tag">Happiest Birthday, Ma</p>
-            <div class="scroll-indicator" onclick="document.getElementById('start-msg').scrollIntoView({behavior:'smooth'})">
-                <span>Read on</span>
+            <div class="scroll-indicator"
+                onclick="document.getElementById('start-msg').scrollIntoView({behavior:'smooth'})">
+                <span>Message for you ↓</span>
                 <div class="scroll-line"></div>
             </div>
         </section>
 
         <!-- Message Body -->
         <main class="message-content" id="start-msg">
-            
+
             <div class="msg-block">
                 <p class="msg-text">
-                    Hey Jubeda — <span class="highlight">Happiest Birthday!</span>
+                    Hey Jubeda — <span class="highlight">Happiest Birthday! 🥳</span>
                 </p>
                 <p class="msg-text">
-                    Mujhe asal wish karne ka chance ich miltha nahi samjum. Gods grace se mila.
+                    Mujhe asal wish karneka chance miltha nai kalum ma, but, mila sobbi God ka grace.
                 </p>
             </div>
 
             <div class="msg-block">
                 <p class="msg-text">
-                    Kabbi <em>strong hone hana</em>, kabbi <em>happy hone hona</em> — mere khayal mein, dua mein kabbi hate tume.
+                    Tume kabbi <em>happy hone hana</em>, <em>strong hone hana</em>, I always remember you in my
+                    thoughts.
+                </p>
+                <p class="msg-text">
+                    Mere dua me, khayaal me kabbi hate zubeda.
                 </p>
             </div>
 
@@ -455,63 +600,112 @@
 
             <div class="msg-block">
                 <p class="msg-text">
-                    No matter kitte door ho — tumara birthday aaya toh yaad rakthum mai, <span class="highlight">mera dil se birthday wishes aate hate.</span>
+                    Kitte door haitho bi kya, kabbi yaad me hate mujhe. Tume believe karthe nai mera school hue jab se.
                 </p>
-            </div>
-
-            <div class="msg-block">
                 <p class="msg-text">
-                    Achha pallena. Career bhi build karlena.
+                    Kitte baar kitte baar dekne try karum malum mai. <span class="highlight">I always love admiring you
+                        and your existence.</span>
                 </p>
             </div>
 
             <div class="msg-block special-box">
                 <p class="msg-text">
-                    Gift dena kake hata mujhe — but dene se kyatho ladi hota kake darr mujhe.
+                    No matter how far I will be, tumara birthday aayatho, mera mind me alarm baje naad yaad aata.
                 </p>
                 <p class="msg-text">
-                    <em>If a day comes that allows me to give — I will give the best of the best.</em>
+                    <em>I always wanted to celebrate it with you, but it's just matter of distance and time.</em>
                 </p>
             </div>
 
             <div class="msg-block">
                 <p class="msg-text">
-                    Tum mere mind mein kabbi hate. Just remember — <strong>this day is just as special for me as it is for you.</strong>
+                    I wish to be with you on all your birthdays. This is honest request to God.
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    Tumara birthday tumna kitta special ki mujhe malni. But it's <strong>so special for me</strong>,
+                    reason some promises are ment to fulfill.
+                </p>
+                <p class="msg-text">
+                    And mai kitte baar regret feel huyum ki malum, promise karum zubeda ku but atleast baat ch hona nai
+                    kake.
+                </p>
+            </div>
+
+            <div class="ornament">
+                <div class="diamond"></div>
+                <div class="diamond large"></div>
+                <div class="diamond"></div>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    Tume patav nakko patav, mi kitta phirum to bi nai dikteso jano, shadiya mei tappa.
+                </p>
+            </div>
+
+            <div class="msg-block special-box">
+                <p class="msg-text">
+                    Mai ramzaan ke rojo mei dua karlum milna, dikna, baat karna kake. Sahi hua malum asale 💕
+                </p>
+                <p class="msg-text">
+                    Allah po belief viasa badgaya asala. Full roje ratum kake bollum hayum and kalum so hua.
+                </p>
+            </div>
+
+            <div class="msg-block">
+                <p class="msg-text">
+                    Mere side se allah ku kitta thank's bolletho bi kamich asal.
+                </p>
+                <p class="msg-text">
+                    Tumna kya problems aayeja ni, kaleso sobbi acheive hona and happy hone hana, lifelong mujhe dikthe
+                    hana, ech
+                    habi dua.
                 </p>
             </div>
 
             <div class="msg-block">
                 <p class="msg-text center-msg">
-                    It's your day, Jubeda.<br>Have the best positive vibes today.
+                    Full positive vibes se rehna aaje, time bhot fast hone change hota but tumarse baata karthesko
+                    timech malum hona nai mujhe.
                 </p>
             </div>
 
             <div class="msg-block">
                 <p class="msg-text">
-                    I really thank god that we have a space where at least able to talk with each other.
+                    Tumna Allah full hone bless karna, Kaleso harek place ko jana enjoy karna life mei.
+                </p>
+            </div>
+
+            <div class="msg-block special-box">
+                <p class="msg-text">
+                    Ek note karlo <span class="highlight">you are my favorite person</span> and you always will be.
                 </p>
                 <p class="msg-text">
-                    Remember each year on your birthday, as long as I am there somehow <em>my wishes should reach you</em>, might be in any form.
+                    Tumara khayal ch mujhe happy kartha, kyunki no one is like you in my life 🤗.
                 </p>
             </div>
 
             <div class="msg-block">
-                <div class="special-box">
-                    <p class="msg-text">
-                        The day that we met in Ramzaan is a <span class="highlight">memorable day</span>. No one is like you, that meet made my day.
-                    </p>
-                </div>
+                <p class="msg-text">
+                    May God give you hundreds of more birthdays — <em>health, wealth, your loved ones and mostly
+                        happiness. 🤲</em>
+                </p>
             </div>
 
             <div class="msg-block">
                 <p class="msg-text">
-                    May God give you hundreds of more birthdays — <em>health, wealth, and mostly, happiness.</em>
+                    Millions of baata hai bolne but, ea birthday wishes na habi lamba hogayatho achha hata ni. Mujhe aaj
+                    milna tume kaisa bi.
                 </p>
             </div>
 
             <div class="msg-block">
                 <p class="msg-text center-msg">
-                    Once again — <br><span class="highlight" style="font-weight: 400;">A very very Happiest Birthday.</span>
+                    Once again <br><span class="highlight" style="font-weight: 400;">A very very Happiest
+                        Birthday.</span>
                 </p>
             </div>
 
@@ -524,82 +718,190 @@
     </div>
 
     <script>
-        // --- Canvas Background Animation ---
+        // --- Magical Background Animation ---
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
-        let width, height, particles;
+        let width, height, starLayers, nebulae, shootingStars, sparkles;
 
-        const particleCount = 120;
-        const colors = ['#d4af37', '#e8c87a', '#ffffff', '#f9e29b'];
+        const colors = ['#ffffff', '#f9e29c', '#e0fbfc', '#ffffff', '#ffd700'];
+        const nebulaColors = ['rgba(10, 25, 50, 0.15)', 'rgba(5, 15, 35, 0.2)', 'rgba(2, 10, 25, 0.25)'];
 
         function init() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
-            particles = [];
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
+
+            // Three layers of stars for parallax
+            starLayers = [
+                Array.from({ length: 80 }, () => new Star(0.2)), // Far
+                Array.from({ length: 40 }, () => new Star(0.5)), // Mid
+                Array.from({ length: 20 }, () => new Star(1.0))  // Near
+            ];
+
+            nebulae = Array.from({ length: 5 }, () => new NebulaCluster());
+            shootingStars = [];
+            sparkles = [];
         }
 
-        class Particle {
-            constructor() {
+        class Star {
+            constructor(z) {
+                this.z = z;
                 this.reset();
             }
-
             reset() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
-                this.size = Math.random() * 2 + 0.1;
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.size = (Math.random() * 1.5 + 0.5) * this.z;
+                this.opacity = Math.random() * 0.5 + 0.1;
                 this.color = colors[Math.floor(Math.random() * colors.length)];
-                this.opacity = Math.random() * 0.5 + 0.2;
-                this.shimmer = Math.random() * 0.02;
+                this.blinkSpeed = Math.random() * 0.02;
             }
+            update(scrollOffset) {
+                // Parallax based on scroll and z-layer
+                let yWithScroll = (this.y + scrollOffset * this.z * 0.5) % height;
+                if (yWithScroll < 0) yWithScroll += height;
+                this.currentY = yWithScroll;
 
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-
-                // Drift effect
-                this.opacity += Math.sin(Date.now() * this.shimmer) * 0.01;
+                this.opacity += Math.sin(Date.now() * this.blinkSpeed) * 0.01;
                 if (this.opacity < 0.1) this.opacity = 0.1;
                 if (this.opacity > 0.8) this.opacity = 0.8;
-
-                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-                    this.reset();
-                }
             }
-
             draw() {
                 ctx.globalAlpha = this.opacity;
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = this.size * 2;
-                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.currentY, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class NebulaCluster {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.radius = Math.random() * width * 0.8 + 200;
+                this.color = nebulaColors[Math.floor(Math.random() * nebulaColors.length)];
+                this.vx = (Math.random() - 0.5) * 0.2;
+                this.vy = (Math.random() - 0.5) * 0.2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < -this.radius) this.x = width + this.radius;
+                if (this.x > width + this.radius) this.x = -this.radius;
+                if (this.y < -this.radius) this.y = height + this.radius;
+                if (this.y > height + this.radius) this.y = -this.radius;
+            }
+            draw() {
+                const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+                grad.addColorStop(0, this.color);
+                grad.addColorStop(1, 'transparent');
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+            }
+        }
+
+        class ShootingStar {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height * 0.5;
+                this.len = Math.random() * 100 + 50;
+                this.speed = Math.random() * 10 + 10;
+                this.opacity = 1;
+                this.vx = this.speed;
+                this.vy = this.speed * 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.opacity -= 0.02;
+            }
+            draw() {
+                if (this.opacity <= 0) return;
+                ctx.globalAlpha = this.opacity;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x - this.len, this.y - this.len * 0.5);
+                ctx.stroke();
+            }
+        }
+
+        class Sparkle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 3 + 1;
+                this.opacity = 1;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.opacity -= 0.05;
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.fillStyle;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fill();
+                ctx.shadowBlur = 0;
             }
         }
 
         function animate() {
             ctx.clearRect(0, 0, width, height);
-            // Subtle gradient overlay
-            ctx.globalAlpha = 1;
-            const grad = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, width);
-            grad.addColorStop(0, '#0a0d1f');
-            grad.addColorStop(1, '#03050c');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0,0, width, height);
 
-            particles.forEach(p => {
-                p.update();
-                p.draw();
+            // 1. Draw Nebulae first (bottom layer)
+            nebulae.forEach(n => { n.update(); n.draw(); });
+
+            // 2. Draw Stars with Parallax
+            const scrollOffset = window.pageYOffset;
+            starLayers.forEach(layer => {
+                layer.forEach(star => {
+                    star.update(scrollOffset);
+                    star.draw();
+                });
             });
+
+            // 3. Shooting Stars
+            if (Math.random() < 0.01) shootingStars.push(new ShootingStar());
+            shootingStars = shootingStars.filter(s => s.opacity > 0);
+            shootingStars.forEach(s => { s.update(); s.draw(); });
+
+            // 4. Sparkles (trailing trail)
+            sparkles = sparkles.filter(s => s.opacity > 0);
+            sparkles.forEach(s => { s.update(); s.draw(); });
+
             requestAnimationFrame(animate);
         }
 
         window.addEventListener('resize', init);
+        window.addEventListener('mousemove', (e) => {
+            if (Math.random() < 0.3) sparkles.push(new Sparkle(e.clientX, e.clientY));
+        });
+        window.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            sparkles.push(new Sparkle(touch.clientX, touch.clientY));
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+            if (Math.random() < 0.4) {
+                const touch = e.touches[0];
+                sparkles.push(new Sparkle(touch.clientX, touch.clientY));
+            }
+        }, { passive: true });
+
         init();
         animate();
 
@@ -621,19 +923,11 @@
             observer.observe(block);
         });
 
-        // --- Interaction ---
-        document.addEventListener('mousemove', (e) => {
-            const mouseX = e.clientX / width;
-            const mouseY = e.clientY / height;
-            // Slightly push particles away or change drift based on mouse
-            // Keeping it subtle for "luxury" feel
-        });
-
         // --- Intro Sequence Logic ---
         function nextStep(current, next) {
             const currentEl = document.getElementById(`step-${current}`);
             const nextEl = typeof next === 'string' ? document.getElementById(next) : document.getElementById(`step-${next}`);
-            
+
             if (currentEl) {
                 currentEl.classList.remove('active');
                 setTimeout(() => {
@@ -645,21 +939,22 @@
         function finishIntro() {
             const overlay = document.getElementById('intro-overlay');
             const activeCard = document.querySelector('.intro-card.active');
-            
+
             if (activeCard) activeCard.classList.remove('active');
-            
+
             setTimeout(() => {
                 overlay.style.opacity = '0';
                 overlay.style.pointerEvents = 'none';
+                overlay.style.transform = 'scale(1.5)'; // Expanding portal effect
                 document.body.classList.add('reveal');
-                
-                // Remove overlay from DOM after transition
+
                 setTimeout(() => {
                     overlay.style.display = 'none';
-                }, 1200);
+                }, 1500);
             }, 400);
         }
 
     </script>
 </body>
+
 </html>
